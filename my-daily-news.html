@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My E-Newspaper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,700;1,6..72,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #1a2744;
+      --paper: #faf8f5;
+      --accent: #c9a227;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Source Sans 3", system-ui, sans-serif;
+      background: linear-gradient(160deg, #e8e4dc 0%, #f5f2ed 40%, #ebe6de 100%);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 2rem 1rem 3rem;
+    }
+
+    .paper {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--paper);
+      box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.06),
+        0 12px 40px rgba(26, 39, 68, 0.12);
+      border-radius: 4px;
+      border: 1px solid rgba(26, 39, 68, 0.08);
+      overflow: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 1.5rem 1.5rem;
+      border-bottom: 3px double var(--ink);
+      background: linear-gradient(180deg, #fff 0%, #faf8f5 100%);
+    }
+
+    header h1 {
+      margin: 0;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+
+    .date-line {
+      margin-top: 0.75rem;
+      font-size: 0.85rem;
+      color: #5c6478;
+      font-variant-numeric: tabular-nums;
+    }
+
+    main {
+      padding: 1.5rem 1.75rem 2rem;
+    }
+
+    section {
+      margin-bottom: 1.75rem;
+    }
+
+    section:last-of-type {
+      margin-bottom: 0;
+    }
+
+    section h2 {
+      margin: 0 0 0.65rem;
+      font-family: "Newsreader", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      border-bottom: 2px solid currentColor;
+      padding-bottom: 0.35rem;
+      display: inline-block;
+    }
+
+    .breaking h2 { color: #c41e3a; }
+    .highlight h2 { color: #2d7a3e; }
+    .weather h2 { color: #d97706; }
+    .read-more h2 { color: #8b1538; }
+
+    p {
+      margin: 0.5rem 0 0;
+    }
+
+    .small {
+      font-size: 0.75rem;
+      color: #4a5568;
+    }
+
+    .big {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .weather-box {
+      background: #eef0f3;
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      border: 1px solid rgba(26, 39, 68, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.5rem;
+      font-size: 0.95rem;
+    }
+
+    th,
+    td {
+      padding: 0.5rem 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(26, 39, 68, 0.12);
+    }
+
+    th {
+      font-weight: 600;
+      color: #374151;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    a {
+      color: #2563eb;
+      text-decoration: underline;
+    }
+
+    a:hover {
+      color: #1d4ed8;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem 1.5rem 1.25rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+      border-top: 1px solid rgba(26, 39, 68, 0.1);
+      background: rgba(255, 255, 255, 0.5);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="paper">
+    <header>
+      <span class="tag">Edition · Local</span>
+      <h1>📰 My Daily News</h1>
+      <p class="date-line" id="today"></p>
+    </header>
+
+    <main>
+      <section class="breaking">
+        <h2>Breaking News</h2>
+        <p>
+          Technology is growing rapidly. Students are learning
+          <u>HTML</u>, <u>CSS</u>, and <u>JavaScript</u>.
+        </p>
+      </section>
+
+      <section class="highlight">
+        <h2>Today's Highlight</h2>
+        <p>Water formula is H<sub>2</sub>O and Einstein said E = mc<sup>2</sup>.</p>
+        <p class="small">Small text</p>
+        <p class="big">Big text</p>
+        <p><del>Old news</del> → Updated news!</p>
+      </section>
+
+      <section class="weather">
+        <h2>Weather Report</h2>
+        <div class="weather-box">
+          <table>
+            <thead>
+              <tr>
+                <th>City</th>
+                <th>Temp</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Bangalore</td>
+                <td>28°C</td>
+              </tr>
+              <tr>
+                <td>Delhi</td>
+                <td>35°C</td>
+              </tr>
+              <tr>
+                <td>Mumbai</td>
+                <td>30°C</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="read-more">
+        <h2>Read More</h2>
+        <p>Visit <a href="https://www.bbc.com/news" target="_blank" rel="noopener noreferrer"><u>BBC News</u></a></p>
+      </section>
+    </main>
+
+    <footer>
+      © My Daily News · Printed for learning · Stay curious
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("today").textContent = new Date().toLocaleDateString("en-IN", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  </script>
+</body>
+</html>
